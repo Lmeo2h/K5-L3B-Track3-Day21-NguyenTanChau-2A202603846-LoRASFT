@@ -2,6 +2,8 @@
 """Step 5 (Bonus) · Three isolated bonus experiments (+10 pts total), saved strictly under results/bonus/.
 
 Never modifies or overwrites the main deliverables in results/ (compare.json, export.json, etc.).
+Supports skip of existing GGUF files, per-file resume, CUDA0 auto-verification/build for Colab T4 (sm_75),
+optimized llama-server flags (-fa on, -c 16384, -np 8), and immediate backup to Google Drive via --backup-dir.
 
 Experiments:
   --exp no-template-kwargs   (+2 pts) Re-evaluate exported GGUF files WITHOUT enable_thinking=false
@@ -24,6 +26,7 @@ import json
 import os
 import platform
 import random
+import shutil
 from pathlib import Path
 
 from _common import ROOT, banner
@@ -52,17 +55,30 @@ def _load_json(path: Path) -> dict | None:
         return None
 
 
-def _save_bonus(obj: dict, name: str) -> Path:
+def _backup_file(src: Path, backup_root: Path | None, subdir: str) -> None:
+    if not backup_root or not src.exists():
+        return
+    dst = backup_root / subdir / src.name
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists() and dst.stat().st_size == src.stat().st_size and int(dst.stat().st_mtime) >= int(src.stat().st_mtime):
+        return
+    shutil.copy2(src, dst)
+    print(f"  [Backup] → {dst}", flush=True)
+
+
+def _save_bonus(obj: dict, name: str, backup_root: Path | None = None) -> Path:
     BONUS_DIR.mkdir(parents=True, exist_ok=True)
     out = BONUS_DIR / f"{name}.json"
     out.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+    _backup_file(out, backup_root, "results/bonus")
     return out
 
 
-def _save_bonus_md(text: str, name: str) -> Path:
+def _save_bonus_md(text: str, name: str, backup_root: Path | None = None) -> Path:
     BONUS_DIR.mkdir(parents=True, exist_ok=True)
     out = BONUS_DIR / f"{name}.md"
     out.write_text(text, encoding="utf-8")
+    _backup_file(out, backup_root, "results/bonus")
     return out
 
 
@@ -96,6 +112,8 @@ def _avg_trial_stats(res: dict) -> dict:
 def run_no_template_kwargs(a) -> dict:
     banner("BONUS 1 (+2đ) · Export round-trip với --no-template-kwargs (bỏ enable_thinking=false)")
     (ROOT / "out").mkdir(exist_ok=True)
+    backup_root = Path(a.backup_dir) if a.backup_dir else None
+    cache_dir = Path(a.server_cache_dir) if a.server_cache_dir else (backup_root / "llama-bin-sm75" if backup_root else None)
 
     # Match the exact dev task_ids evaluated by step 4 (results/export-*.json) when available
     ref_export = _load_json(ROOT / "results" / "export.json")
@@ -111,29 +129,42 @@ def run_no_template_kwargs(a) -> dict:
                 break
 
     dev = _pick_dev("tool", limit=a.limit if ref_ids is None else None, task_ids=ref_ids if a.limit is None else None)
+    want_ids = sorted(t["task_id"] for t in dev)
     print(f"Đánh giá trên {len(dev)} dev task (contract=tool, k={a.k}, T={a.temperature})")
 
-    tools = export.llama_tools()
-    if not tools["quantize"] or not tools["server"]:
-        tools.update(export.fetch_binaries())
-    bin_dir = str(Path(tools["server"]).parent)
-    if bin_dir not in os.environ.get("LD_LIBRARY_PATH", ""):
-        os.environ["LD_LIBRARY_PATH"] = bin_dir + (":" + os.environ["LD_LIBRARY_PATH"] if os.environ.get("LD_LIBRARY_PATH") else "")
-
     f16 = ROOT / "out" / "n21-f16.gguf"
-    if not f16.exists():
+    quant_files = [f16.with_name(f16.name.replace("-f16", f"-{q}")) for q in a.quants]
+    need_convert = not f16.exists()
+    need_quant = any(not qf.exists() for qf in quant_files)
+
+    tools = export.llama_tools()
+    has_cached_srv = bool(cache_dir and (cache_dir / "llama-server").exists())
+    if (need_quant and not tools["quantize"]) or (not tools["server"] and not has_cached_srv):
+        tools.update(export.fetch_binaries())
+
+    gpu = int(os.environ.get("N21_GPU_LAYERS", 99 if platform.system() == "Darwin" else 0))
+    if gpu > 0:
+        tools["server"] = export.ensure_gpu_server(tools, cache_dir=cache_dir)
+
+    if need_convert:
         src = Path(tools["src"]) if tools["convert"] else export.fetch_converter()
         merged = export.merge(a.adapter, "out/merged")
         f16 = export.convert(merged, f16, src)
+    else:
+        print(f"↻ Bỏ qua merge/convert: đã có {f16}")
+
     files = [f16]
-    for q in a.quants:
-        qf = f16.with_name(f16.name.replace("-f16", f"-{q}"))
+    for q, qf in zip(a.quants, quant_files):
         if not qf.exists():
             qf = export.quantize(tools["quantize"], f16, q)
+        else:
+            print(f"↻ Bỏ qua quantize {q}: đã có {qf}")
         files.append(qf)
 
-    gpu = int(os.environ.get("N21_GPU_LAYERS", 99 if platform.system() == "Darwin" else 0))
-    print(f"llama-server gpu_layers = {gpu} · port = {a.port}")
+    for f in files:
+        _backup_file(f, backup_root, "gguf")
+
+    print(f"llama-server: -ngl {gpu} -c {a.ctx} -np {a.parallel} -fa {'off' if a.no_flash_attn else 'on'} · port={a.port}")
 
     orig_chat_kwargs = prompts.chat_kwargs
     prompts.chat_kwargs = lambda: {}
@@ -141,18 +172,35 @@ def run_no_template_kwargs(a) -> dict:
     comparisons = []
     try:
         for f in files:
-            banner(f"serve {f.name} (--no-template-kwargs)")
-            with export.Server(tools["server"], f, port=a.port, gpu_layers=gpu) as srv:
-                be = ServerBackend(srv.url, label=f"{f.name} (no-template-kwargs)")
-                r = evaluate.run(be, dev, "tool", mode="zero", k=a.k, temperature=a.temperature, label="live")
-            r["name"] = f"{f.name} (no-kw)"
-            r["size_mb"] = round(f.stat().st_size / 1e6, 1)
-            r["template_kwargs_sent"] = False
-            r["adapter"] = a.adapter
-            r["adapter_origin"] = "student"
-            r["evaluation"] = "live"
-            r["trial_stats"] = _avg_trial_stats(r)
-            _save_bonus(r, "export-notkw-" + f.stem)
+            saved = BONUS_DIR / f"export-notkw-{f.stem}.json"
+            r = None
+            if not a.force and saved.exists():
+                cached = _load_json(saved)
+                if (cached and cached.get("task_ids") == want_ids and cached.get("k") == a.k
+                        and cached.get("template_kwargs_sent") is False):
+                    r = cached
+                    r["name"] = f"{f.name} (no-kw)"
+                    r["size_mb"] = r.get("size_mb") or round(f.stat().st_size / 1e6, 1)
+                    r["trial_stats"] = r.get("trial_stats") or _avg_trial_stats(r)
+                    print(f"↻ Resume {f.name} (no-kw): dùng kết quả đã chấm tại {saved.relative_to(ROOT)} "
+                          f"(pass^k={r['pass_k']:.2f}, wall_s={r.get('wall_s')})")
+                    _backup_file(saved, backup_root, "results/bonus")
+
+            if r is None:
+                banner(f"serve {f.name} (--no-template-kwargs)")
+                with export.Server(tools["server"], f, port=a.port, ctx=a.ctx, gpu_layers=gpu,
+                                   parallel=a.parallel, flash_attn=not a.no_flash_attn) as srv:
+                    be = ServerBackend(srv.url, label=f"{f.name} (no-template-kwargs)", max_workers=a.parallel)
+                    r = evaluate.run(be, dev, "tool", mode="zero", k=a.k, temperature=a.temperature, label="live")
+                r["name"] = f"{f.name} (no-kw)"
+                r["size_mb"] = round(f.stat().st_size / 1e6, 1)
+                r["template_kwargs_sent"] = False
+                r["adapter"] = a.adapter
+                r["adapter_origin"] = "student"
+                r["evaluation"] = "live"
+                r["trial_stats"] = _avg_trial_stats(r)
+                _save_bonus(r, "export-notkw-" + f.stem, backup_root=backup_root)
+
             rows.append(r)
 
             base_ref = ref_by_file.get(f.name)
@@ -181,11 +229,11 @@ def run_no_template_kwargs(a) -> dict:
         "temperature": a.temperature,
         "n_tasks": len(dev),
         "task_ids": [t["task_id"] for t in dev],
-        "same_task_ids_as_export": bool(ref_ids and sorted(ref_ids) == sorted(t["task_id"] for t in dev)),
+        "same_task_ids_as_export": bool(ref_ids and sorted(ref_ids) == want_ids),
         "template_kwargs_sent": False,
         "comparisons": comparisons,
     }
-    _save_bonus(summary, "bonus_no_template_kwargs")
+    _save_bonus(summary, "bonus_no_template_kwargs", backup_root=backup_root)
 
     lines = [
         "# Bonus 1 (+2đ) · Export GGUF với `--no-template-kwargs`",
@@ -205,7 +253,7 @@ def run_no_template_kwargs(a) -> dict:
         )
     lines += ["", "## Chi tiết chạy (`--no-template-kwargs`)", "", evaluate.table(rows), ""]
     md = "\n".join(lines)
-    _save_bonus_md(md, "bonus_no_template_kwargs")
+    _save_bonus_md(md, "bonus_no_template_kwargs", backup_root=backup_root)
     print("\n" + md)
     return summary
 
@@ -215,6 +263,7 @@ def run_no_template_kwargs(a) -> dict:
 # =============================================================================
 def run_qv_target(a) -> dict:
     banner(f"BONUS 2 (+3đ) · So sánh --target q_proj,v_proj (r={a.qv_r}, α={a.qv_alpha}) vs all-linear (r=16, α=32)")
+    backup_root = Path(a.backup_dir) if a.backup_dir else None
     out_dir = ROOT / a.qv_out
     if a.skip_train and (out_dir / "adapter_config.json").exists():
         print(f"Bỏ qua train: dùng adapter có sẵn tại {out_dir}")
@@ -241,13 +290,13 @@ def run_qv_target(a) -> dict:
     r_tool = evaluate.run(adapted, dev_tool, "tool", mode="zero", k=a.k, temperature=a.temperature,
                           batch_size=a.batch, label="live")
     r_tool.update(name="adapted-qv-r70-tool-zero", adapter=a.qv_out, adapter_origin="student", evaluation="live")
-    _save_bonus(r_tool, "adapted-qv-r70-tool-zero")
+    _save_bonus(r_tool, "adapted-qv-r70-tool-zero", backup_root=backup_root)
 
     banner("eval bonus-qv-r70 · sql · few (regression)")
     r_sql = evaluate.run(adapted, dev_sql, "sql", mode="few", k=a.k, temperature=a.temperature,
                          batch_size=a.batch, label="live")
     r_sql.update(name="adapted-qv-r70-sql-few", adapter=a.qv_out, adapter_origin="student", evaluation="live")
-    _save_bonus(r_sql, "adapted-qv-r70-sql-few")
+    _save_bonus(r_sql, "adapted-qv-r70-sql-few", backup_root=backup_root)
 
     del adapted
     _free_gpu()
@@ -306,7 +355,7 @@ def run_qv_target(a) -> dict:
             "sql_pass_k": round(r_sql["pass_k"] - all_sql["pass_k"], 4) if all_sql else None,
         },
     }
-    _save_bonus(summary, "bonus_qv_target")
+    _save_bonus(summary, "bonus_qv_target", backup_root=backup_root)
 
     al, qv = summary["all_linear"], summary["qv_only"]
     al_row = (
@@ -333,7 +382,7 @@ def run_qv_target(a) -> dict:
         "",
     ]
     md = "\n".join(lines)
-    _save_bonus_md(md, "bonus_qv_target")
+    _save_bonus_md(md, "bonus_qv_target", backup_root=backup_root)
     print("\n" + md)
     return summary
 
@@ -386,6 +435,7 @@ def _build_ood_orders_bench(n: int = 40, seed: int = 2026) -> Path:
 
 def run_dual_contract(a) -> dict:
     banner("BONUS 3 (+5đ) · Train cả hai contract (--contracts tool sql) + đo OOD regression")
+    backup_root = Path(a.backup_dir) if a.backup_dir else None
     out_dir = ROOT / a.dual_out
     if a.skip_train and (out_dir / "adapter_config.json").exists():
         print(f"Bỏ qua train: dùng adapter có sẵn tại {out_dir}")
@@ -407,6 +457,7 @@ def run_dual_contract(a) -> dict:
     dev_tool = _pick_dev("tool", limit=a.limit)
     dev_sql = _pick_dev("sql", limit=a.limit)
     ood_path = _build_ood_orders_bench(n=a.ood_n, seed=2026)
+    _backup_file(ood_path, backup_root, "results/bonus")
     ood_bench = custom.Bench(str(ood_path), default_scorer="json")
 
     # Verify 0 overlap between LogiX training pool and OOD regression benchmark
@@ -421,13 +472,13 @@ def run_dual_contract(a) -> dict:
     r_base_sql_zero = evaluate.run(base, dev_sql, "sql", mode="zero", k=a.k, temperature=a.temperature,
                                    batch_size=a.batch, label="live")
     r_base_sql_zero["name"] = "base-sql-zero"
-    _save_bonus(r_base_sql_zero, "base-sql-zero")
+    _save_bonus(r_base_sql_zero, "base-sql-zero", backup_root=backup_root)
 
     banner("eval base · OOD orders JSON · zero (untrained regression baseline)")
     r_base_ood = custom.evaluate(base, ood_bench, ood_bench.items, mode="zero", k=a.k, temperature=a.temperature,
                                  batch_size=a.batch, max_new_tokens=160, label="live")
     r_base_ood["name"] = "base-ood-orders-zero"
-    _save_bonus(r_base_ood, "base-ood-orders-zero")
+    _save_bonus(r_base_ood, "base-ood-orders-zero", backup_root=backup_root)
     del base
     _free_gpu()
 
@@ -440,7 +491,7 @@ def run_dual_contract(a) -> dict:
                                        temperature=a.temperature, batch_size=a.batch, max_new_tokens=160, label="live")
         r_single_ood.update(name="adapted-tool-ood-orders-zero", adapter=a.adapter, adapter_origin="student",
                             evaluation="live")
-        _save_bonus(r_single_ood, "adapted-tool-ood-orders-zero")
+        _save_bonus(r_single_ood, "adapted-tool-ood-orders-zero", backup_root=backup_root)
         del ad_single
         _free_gpu()
 
@@ -450,26 +501,26 @@ def run_dual_contract(a) -> dict:
     r_dual_tool = evaluate.run(ad_dual, dev_tool, "tool", mode="zero", k=a.k, temperature=a.temperature,
                                batch_size=a.batch, label="live")
     r_dual_tool.update(name="adapted-dual-tool-zero", adapter=a.dual_out, adapter_origin="student", evaluation="live")
-    _save_bonus(r_dual_tool, "adapted-dual-tool-zero")
+    _save_bonus(r_dual_tool, "adapted-dual-tool-zero", backup_root=backup_root)
 
     banner("eval adapted-tool-sql · sql · zero")
     r_dual_sql_zero = evaluate.run(ad_dual, dev_sql, "sql", mode="zero", k=a.k, temperature=a.temperature,
                                    batch_size=a.batch, label="live")
     r_dual_sql_zero.update(name="adapted-dual-sql-zero", adapter=a.dual_out, adapter_origin="student", evaluation="live")
-    _save_bonus(r_dual_sql_zero, "adapted-dual-sql-zero")
+    _save_bonus(r_dual_sql_zero, "adapted-dual-sql-zero", backup_root=backup_root)
 
     banner("eval adapted-tool-sql · sql · few")
     r_dual_sql_few = evaluate.run(ad_dual, dev_sql, "sql", mode="few", k=a.k, temperature=a.temperature,
                                   batch_size=a.batch, label="live")
     r_dual_sql_few.update(name="adapted-dual-sql-few", adapter=a.dual_out, adapter_origin="student", evaluation="live")
-    _save_bonus(r_dual_sql_few, "adapted-dual-sql-few")
+    _save_bonus(r_dual_sql_few, "adapted-dual-sql-few", backup_root=backup_root)
 
     banner("eval adapted-tool-sql · OOD orders JSON · zero (untrained regression check)")
     r_dual_ood = custom.evaluate(ad_dual, ood_bench, ood_bench.items, mode="zero", k=a.k, temperature=a.temperature,
                                  batch_size=a.batch, max_new_tokens=160, label="live")
     r_dual_ood.update(name="adapted-dual-ood-orders-zero", adapter=a.dual_out, adapter_origin="student",
                       evaluation="live")
-    _save_bonus(r_dual_ood, "adapted-dual-ood-orders-zero")
+    _save_bonus(r_dual_ood, "adapted-dual-ood-orders-zero", backup_root=backup_root)
     del ad_dual
     _free_gpu()
 
@@ -523,7 +574,7 @@ def run_dual_contract(a) -> dict:
             "delta_dual_minus_base_pass1": round(r_dual_ood["pass1"] - r_base_ood["pass1"], 4),
         },
     }
-    _save_bonus(summary, "bonus_dual_contract")
+    _save_bonus(summary, "bonus_dual_contract", backup_root=backup_root)
 
     all_rows = [r_base_sql_zero, r_dual_tool, r_dual_sql_zero, r_dual_sql_few, r_base_ood] + (
         [r_single_ood] if r_single_ood else []
@@ -559,7 +610,7 @@ def run_dual_contract(a) -> dict:
         "",
     ]
     md = "\n".join(lines)
-    _save_bonus_md(md, "bonus_dual_contract")
+    _save_bonus_md(md, "bonus_dual_contract", backup_root=backup_root)
     print("\n" + md)
     return summary
 
@@ -581,6 +632,12 @@ def main() -> None:
     ap.add_argument("--limit", type=int, help="optional dev task cap (leave unset for full 60 dev tasks)")
     ap.add_argument("--quants", nargs="+", default=["Q8_0", "Q4_K_M"])
     ap.add_argument("--port", type=int, default=8090)
+    ap.add_argument("--ctx", type=int, default=16384, help="llama-server context size across -np slots")
+    ap.add_argument("--parallel", type=int, default=8, help="llama-server -np slots & ServerBackend workers")
+    ap.add_argument("--no-flash-attn", action="store_true", help="disable -fa on")
+    ap.add_argument("--force", action="store_true", help="ignore cached per-file bonus results and rerun")
+    ap.add_argument("--backup-dir", help="optional backup folder (e.g. Google Drive) synced after each file")
+    ap.add_argument("--server-cache-dir", help="optional cache folder for compiled sm_75 llama-server binary")
     ap.add_argument("--ood-n", type=int, default=40, help="number of held-out OOD order-extraction items")
     ap.add_argument("--skip-train", action="store_true", help="reuse existing bonus adapter if present")
     a = ap.parse_args()

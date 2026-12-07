@@ -4,7 +4,9 @@ adapters/*
 !adapters/.gitkeep
 out/
 .llama.cpp/
+.llama.cpp-build/
 .llama-bin/
+.llama-bin-sm75/
 !results/.gitkeep
 .venv*/
 .DS_Store

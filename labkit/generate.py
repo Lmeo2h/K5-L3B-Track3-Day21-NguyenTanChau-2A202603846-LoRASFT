@@ -119,8 +119,8 @@ class ServerBackend:
     """llama-server started with --jinja so it applies the chat template stored in the GGUF."""
     name = "server"
 
-    def __init__(self, url: str = "http://127.0.0.1:8090", label: str = "gguf"):
-        self.url, self.label = url.rstrip("/"), label
+    def __init__(self, url: str = "http://127.0.0.1:8090", label: str = "gguf", max_workers: int = 4):
+        self.url, self.label, self.max_workers = url.rstrip("/"), label, max_workers
 
     def _one(self, msgs, contract, temperature, max_new_tokens, seed, tools="auto"):
         body = {"messages": _to_openai(msgs), "temperature": temperature, "max_tokens": max_new_tokens,
@@ -159,7 +159,7 @@ class ServerBackend:
 
     def chat(self, batch, contract, temperature=0.0, max_new_tokens=160, seed=0, tools="auto"):
         from concurrent.futures import ThreadPoolExecutor
-        with ThreadPoolExecutor(max_workers=4) as ex:
+        with ThreadPoolExecutor(max_workers=self.max_workers) as ex:
             # a different seed per request: the k trials of a task must be independent samples, or
             # llama-server returns the same answer k times and pass^k looks better than it is
             return list(ex.map(lambda im: self._one(im[1], contract, temperature, max_new_tokens, seed * 1009 + im[0], tools),
