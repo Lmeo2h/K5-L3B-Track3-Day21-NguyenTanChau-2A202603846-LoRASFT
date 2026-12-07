@@ -1,0 +1,45 @@
+{
+ "task_id": "A-0002",
+ "step": 3,
+ "mode": "decision",
+ "n_tokens": 1194,
+ "n_supervised": 37,
+ "supervised_text": "<tool_call>\n{\"name\": \"assign_vehicle\", \"arguments\": {\"shipment_id\": \"LX-0260\", \"vehicle_id\": \"XL-89\"}}\n</tool_call><|im_end|>",
+ "per_mode": {
+  "decision": 37,
+  "all-assistant": 106,
+  "everything": 1194
+ },
+ "prompt_alignment_ok": true,
+ "position_check": [
+  {
+   "turn": 2,
+   "is_last": false,
+   "inference_prompt_is_prefix": false,
+   "prompt_tail": "|im_start|>assistant\n<think>\n\n</think>\n\n"
+  },
+  {
+   "turn": 4,
+   "is_last": false,
+   "inference_prompt_is_prefix": false,
+   "prompt_tail": "|im_start|>assistant\n<think>\n\n</think>\n\n"
+  },
+  {
+   "turn": 6,
+   "is_last": false,
+   "inference_prompt_is_prefix": false,
+   "prompt_tail": "|im_start|>assistant\n<think>\n\n</think>\n\n"
+  },
+  {
+   "turn": 8,
+   "is_last": true,
+   "inference_prompt_is_prefix": true,
+   "prompt_tail": "|im_start|>assistant\n<think>\n\n</think>\n\n"
+  }
+ ],
+ "pool_report": {
+  "read": 1058,
+  "after_verdict_filter": 782,
+  "after_dedupe": 727
+ }
+}

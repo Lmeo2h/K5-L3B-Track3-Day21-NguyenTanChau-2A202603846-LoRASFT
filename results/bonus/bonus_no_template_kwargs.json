@@ -1,0 +1,169 @@
+{
+ "experiment": "export_no_template_kwargs",
+ "adapter": "adapters/n21-lora",
+ "k": 3,
+ "temperature": 0.7,
+ "n_tasks": 60,
+ "task_ids": [
+  "A-0019",
+  "A-0021",
+  "A-0022",
+  "A-0035",
+  "A-0036",
+  "A-0044",
+  "A-0049",
+  "A-0053",
+  "A-0056",
+  "A-0057",
+  "A-0058",
+  "A-0065",
+  "A-0067",
+  "A-0075",
+  "A-0078",
+  "A-0079",
+  "A-0080",
+  "A-0082",
+  "A-0084",
+  "A-0087",
+  "A-0097",
+  "A-0111",
+  "A-0118",
+  "A-0121",
+  "A-0131",
+  "A-0154",
+  "A-0179",
+  "A-0184",
+  "A-0186",
+  "A-0188",
+  "A-0200",
+  "A-0204",
+  "A-0212",
+  "A-0218",
+  "A-0222",
+  "A-0228",
+  "A-0233",
+  "A-0252",
+  "A-0264",
+  "A-0269",
+  "A-0274",
+  "A-0280",
+  "A-0289",
+  "A-0293",
+  "A-0299",
+  "A-0300",
+  "A-0324",
+  "A-0332",
+  "A-0346",
+  "A-0348",
+  "A-0353",
+  "A-0378",
+  "A-0380",
+  "A-0393",
+  "A-0397",
+  "A-0415",
+  "A-0421",
+  "A-0425",
+  "A-0453",
+  "A-0463"
+ ],
+ "same_task_ids_as_export": true,
+ "template_kwargs_sent": false,
+ "comparisons": [
+  {
+   "file": "n21-f16.gguf",
+   "size_mb": 1198.2,
+   "with_kwargs_pass_k": 0.85,
+   "no_kwargs_pass_k": 0.2167,
+   "delta_pass_k": -0.6333,
+   "with_kwargs_pass1": 0.9056,
+   "no_kwargs_pass1": 0.3444,
+   "delta_pass1": -0.5612,
+   "with_kwargs_format": 1.0,
+   "no_kwargs_format": 0.9029,
+   "no_kwargs_tokens_per_solved": 4880,
+   "no_kwargs_avg_completion_tokens": 219.8,
+   "top_failures": [
+    [
+     "không có câu trả lời cuối",
+     109
+    ],
+    [
+     "update_status trước khi get_shipment lô LX-0490 (vi phạm luật 1)",
+     3
+    ],
+    [
+     "trả lời trạng thái mà không gọi get_shipment (không có căn cứ)",
+     3
+    ],
+    [
+     "số tin nhắn = 2, cần 1",
+     1
+    ]
+   ]
+  },
+  {
+   "file": "n21-Q8_0.gguf",
+   "size_mb": 639.4,
+   "with_kwargs_pass_k": 0.85,
+   "no_kwargs_pass_k": 0.1667,
+   "delta_pass_k": -0.6833,
+   "with_kwargs_pass1": 0.8944,
+   "no_kwargs_pass1": 0.3222,
+   "delta_pass1": -0.5722,
+   "with_kwargs_format": 1.0,
+   "no_kwargs_format": 0.88,
+   "no_kwargs_tokens_per_solved": 5176,
+   "no_kwargs_avg_completion_tokens": 217.9,
+   "top_failures": [
+    [
+     "không có câu trả lời cuối",
+     112
+    ],
+    [
+     "trả lời trạng thái mà không gọi get_shipment (không có căn cứ)",
+     3
+    ],
+    [
+     "update_status trước khi get_shipment lô LX-0490 (vi phạm luật 1)",
+     2
+    ],
+    [
+     "câu trả lời nêu không trạng thái nào, cần đúng late",
+     2
+    ]
+   ]
+  },
+  {
+   "file": "n21-Q4_K_M.gguf",
+   "size_mb": 396.7,
+   "with_kwargs_pass_k": 0.65,
+   "no_kwargs_pass_k": 0.2,
+   "delta_pass_k": -0.45,
+   "with_kwargs_pass1": 0.7611,
+   "no_kwargs_pass1": 0.3722,
+   "delta_pass1": -0.3889,
+   "with_kwargs_format": 1.0,
+   "no_kwargs_format": 0.9051,
+   "no_kwargs_tokens_per_solved": 5170,
+   "no_kwargs_avg_completion_tokens": 239.9,
+   "top_failures": [
+    [
+     "không có câu trả lời cuối",
+     97
+    ],
+    [
+     "số tin nhắn = 2, cần 1",
+     5
+    ],
+    [
+     "update_status trước khi get_shipment lô LX-0274 (vi phạm luật 1)",
+     2
+    ],
+    [
+     "update_status trước khi get_shipment lô LX-0307 (vi phạm luật 1)",
+     2
+    ]
+   ]
+  }
+ ]
+}

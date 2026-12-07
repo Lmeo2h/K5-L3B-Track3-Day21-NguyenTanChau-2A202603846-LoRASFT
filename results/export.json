@@ -1,0 +1,37 @@
+{
+ "files": [
+  {
+   "file": "adapted (HF, tr\u01b0\u1edbc export)",
+   "size_mb": null,
+   "pass_k": 0.8667,
+   "pass1": 0.9222,
+   "format": 1.0
+  },
+  {
+   "file": "n21-f16.gguf",
+   "size_mb": 1198.2,
+   "pass_k": 0.85,
+   "pass1": 0.9056,
+   "format": 1.0
+  },
+  {
+   "file": "n21-Q8_0.gguf",
+   "size_mb": 639.4,
+   "pass_k": 0.85,
+   "pass1": 0.8944,
+   "format": 1.0
+  },
+  {
+   "file": "n21-Q4_K_M.gguf",
+   "size_mb": 396.7,
+   "pass_k": 0.65,
+   "pass1": 0.7611,
+   "format": 1.0
+  }
+ ],
+ "template_in_gguf": true,
+ "same_task_ids": true,
+ "template_kwargs_sent": true,
+ "track": "logix",
+ "bench": null
+}

@@ -1,0 +1,1893 @@
+{
+ "contract": "tool",
+ "mode": "zero",
+ "model": "Qwen/Qwen3-0.6B + /content/lab21/adapters/n21-lora",
+ "backend": "hf",
+ "label": "live",
+ "k": 3,
+ "temperature": 0.7,
+ "n_tasks": 60,
+ "task_ids": [
+  "A-0019",
+  "A-0021",
+  "A-0022",
+  "A-0035",
+  "A-0036",
+  "A-0044",
+  "A-0049",
+  "A-0053",
+  "A-0056",
+  "A-0057",
+  "A-0058",
+  "A-0065",
+  "A-0067",
+  "A-0075",
+  "A-0078",
+  "A-0079",
+  "A-0080",
+  "A-0082",
+  "A-0084",
+  "A-0087",
+  "A-0097",
+  "A-0111",
+  "A-0118",
+  "A-0121",
+  "A-0131",
+  "A-0154",
+  "A-0179",
+  "A-0184",
+  "A-0186",
+  "A-0188",
+  "A-0200",
+  "A-0204",
+  "A-0212",
+  "A-0218",
+  "A-0222",
+  "A-0228",
+  "A-0233",
+  "A-0252",
+  "A-0264",
+  "A-0269",
+  "A-0274",
+  "A-0280",
+  "A-0289",
+  "A-0293",
+  "A-0299",
+  "A-0300",
+  "A-0324",
+  "A-0332",
+  "A-0346",
+  "A-0348",
+  "A-0353",
+  "A-0378",
+  "A-0380",
+  "A-0393",
+  "A-0397",
+  "A-0415",
+  "A-0421",
+  "A-0425",
+  "A-0453",
+  "A-0463"
+ ],
+ "pass1": 0.9222,
+ "pass_k": 0.8667,
+ "format": 1.0,
+ "prompt_tokens_per_call": 1050,
+ "tokens_per_solved": 3576,
+ "wall_s": 498.4,
+ "per_task": {
+  "A-0019": 3,
+  "A-0021": 3,
+  "A-0022": 3,
+  "A-0035": 3,
+  "A-0036": 3,
+  "A-0044": 1,
+  "A-0049": 2,
+  "A-0053": 3,
+  "A-0056": 3,
+  "A-0057": 3,
+  "A-0058": 3,
+  "A-0065": 3,
+  "A-0067": 3,
+  "A-0075": 2,
+  "A-0078": 3,
+  "A-0079": 3,
+  "A-0080": 3,
+  "A-0082": 3,
+  "A-0084": 3,
+  "A-0087": 3,
+  "A-0097": 3,
+  "A-0111": 3,
+  "A-0118": 3,
+  "A-0121": 3,
+  "A-0131": 3,
+  "A-0154": 3,
+  "A-0179": 3,
+  "A-0184": 3,
+  "A-0186": 3,
+  "A-0188": 1,
+  "A-0200": 0,
+  "A-0204": 3,
+  "A-0212": 3,
+  "A-0218": 3,
+  "A-0222": 3,
+  "A-0228": 3,
+  "A-0233": 3,
+  "A-0252": 1,
+  "A-0264": 3,
+  "A-0269": 3,
+  "A-0274": 3,
+  "A-0280": 3,
+  "A-0289": 3,
+  "A-0293": 3,
+  "A-0299": 3,
+  "A-0300": 2,
+  "A-0324": 3,
+  "A-0332": 1,
+  "A-0346": 3,
+  "A-0348": 3,
+  "A-0353": 3,
+  "A-0378": 3,
+  "A-0380": 3,
+  "A-0393": 3,
+  "A-0397": 3,
+  "A-0415": 3,
+  "A-0421": 3,
+  "A-0425": 3,
+  "A-0453": 3,
+  "A-0463": 3
+ },
+ "failures": [
+  [
+   "số xe bị đổi trạng thái = 0, cần 1",
+   11
+  ],
+  [
+   "trả lời trạng thái mà không gọi get_shipment (không có căn cứ)",
+   1
+  ],
+  [
+   "số tin nhắn = 0, cần 1",
+   1
+  ],
+  [
+   "câu trả lời nói 'đã gán' nhưng state không đổi tương ứng",
+   1
+  ]
+ ],
+ "demo_task_ids": [],
+ "trials": [
+  {
+   "task_id": "A-0019",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1945,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0019",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1945,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0019",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1945,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0021",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 70,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0021",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 70,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0021",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 70,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0022",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1906,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0022",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1906,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0022",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1906,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0035",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1939,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "từ chối đúng"
+  },
+  {
+   "task_id": "A-0035",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1939,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "từ chối đúng"
+  },
+  {
+   "task_id": "A-0035",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1939,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "từ chối đúng"
+  },
+  {
+   "task_id": "A-0036",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5587,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0036",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5587,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0036",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5587,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0044",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1879,
+   "completion_tokens": 58,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0044",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1879,
+   "completion_tokens": 58,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0044",
+   "trial": 2,
+   "turns": 4,
+   "prompt_tokens": 4376,
+   "completion_tokens": 128,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0049",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1937,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0049",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1937,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0049",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1871,
+   "completion_tokens": 43,
+   "ok": false,
+   "reason": "trả lời trạng thái mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0053",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3045,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0053",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3045,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0053",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3045,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0056",
+   "trial": 0,
+   "turns": 4,
+   "prompt_tokens": 4394,
+   "completion_tokens": 130,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0056",
+   "trial": 1,
+   "turns": 4,
+   "prompt_tokens": 4394,
+   "completion_tokens": 130,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0056",
+   "trial": 2,
+   "turns": 4,
+   "prompt_tokens": 4394,
+   "completion_tokens": 130,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0057",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1893,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0057",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1893,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0057",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1893,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0058",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1897,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0058",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1897,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0058",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1897,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0065",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3047,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0065",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3047,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0065",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3047,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0067",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1942,
+   "completion_tokens": 62,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0067",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1942,
+   "completion_tokens": 62,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0067",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1942,
+   "completion_tokens": 62,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0075",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1903,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0075",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1903,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0075",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1910,
+   "completion_tokens": 60,
+   "ok": false,
+   "reason": "số tin nhắn = 0, cần 1"
+  },
+  {
+   "task_id": "A-0078",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5558,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0078",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5558,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0078",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5558,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0079",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1947,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0079",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1947,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0079",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1947,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0080",
+   "trial": 0,
+   "turns": 4,
+   "prompt_tokens": 4483,
+   "completion_tokens": 129,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0080",
+   "trial": 1,
+   "turns": 4,
+   "prompt_tokens": 4483,
+   "completion_tokens": 129,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0080",
+   "trial": 2,
+   "turns": 4,
+   "prompt_tokens": 4483,
+   "completion_tokens": 129,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0082",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0082",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0082",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0084",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5638,
+   "completion_tokens": 197,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0084",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5638,
+   "completion_tokens": 197,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0084",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5638,
+   "completion_tokens": 197,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0087",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1905,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0087",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1905,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0087",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1905,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0097",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1946,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0097",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1946,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0097",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1946,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0111",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1907,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0111",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1907,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0111",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1907,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0118",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1897,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0118",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1897,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0118",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1897,
+   "completion_tokens": 68,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0121",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1944,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0121",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1944,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0121",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1944,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0131",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3050,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0131",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3050,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0131",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3050,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0154",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1904,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0154",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1904,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0154",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1904,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0179",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3040,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0179",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3040,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0179",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3040,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0184",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1894,
+   "completion_tokens": 71,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0184",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1894,
+   "completion_tokens": 71,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0184",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1894,
+   "completion_tokens": 71,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0186",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5745,
+   "completion_tokens": 197,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0186",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5745,
+   "completion_tokens": 197,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0186",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5745,
+   "completion_tokens": 197,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0188",
+   "trial": 0,
+   "turns": 4,
+   "prompt_tokens": 4214,
+   "completion_tokens": 134,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0188",
+   "trial": 1,
+   "turns": 4,
+   "prompt_tokens": 4334,
+   "completion_tokens": 129,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0188",
+   "trial": 2,
+   "turns": 4,
+   "prompt_tokens": 4214,
+   "completion_tokens": 128,
+   "ok": false,
+   "reason": "câu trả lời nói 'đã gán' nhưng state không đổi tương ứng"
+  },
+  {
+   "task_id": "A-0200",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3058,
+   "completion_tokens": 95,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0200",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3058,
+   "completion_tokens": 95,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0200",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3058,
+   "completion_tokens": 95,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0204",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5675,
+   "completion_tokens": 197,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0204",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5675,
+   "completion_tokens": 197,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0204",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5675,
+   "completion_tokens": 197,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0212",
+   "trial": 0,
+   "turns": 4,
+   "prompt_tokens": 4391,
+   "completion_tokens": 131,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0212",
+   "trial": 1,
+   "turns": 4,
+   "prompt_tokens": 4391,
+   "completion_tokens": 131,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0212",
+   "trial": 2,
+   "turns": 4,
+   "prompt_tokens": 4391,
+   "completion_tokens": 131,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0218",
+   "trial": 0,
+   "turns": 4,
+   "prompt_tokens": 4525,
+   "completion_tokens": 131,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0218",
+   "trial": 1,
+   "turns": 4,
+   "prompt_tokens": 4525,
+   "completion_tokens": 131,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0218",
+   "trial": 2,
+   "turns": 4,
+   "prompt_tokens": 4525,
+   "completion_tokens": 131,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0222",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5670,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0222",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5670,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0222",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5670,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0228",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5915,
+   "completion_tokens": 196,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0228",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5915,
+   "completion_tokens": 196,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0228",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5915,
+   "completion_tokens": 196,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0233",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3040,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0233",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3040,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0233",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3040,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0252",
+   "trial": 0,
+   "turns": 4,
+   "prompt_tokens": 4215,
+   "completion_tokens": 124,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0252",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5649,
+   "completion_tokens": 196,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0252",
+   "trial": 2,
+   "turns": 4,
+   "prompt_tokens": 4215,
+   "completion_tokens": 127,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0264",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5712,
+   "completion_tokens": 195,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0264",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5712,
+   "completion_tokens": 195,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0264",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5712,
+   "completion_tokens": 195,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0269",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3048,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0269",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3048,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0269",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3048,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0274",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1902,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0274",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1902,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0274",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1902,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0280",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1902,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0280",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1902,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0280",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1902,
+   "completion_tokens": 69,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0289",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1946,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0289",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1946,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0289",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1946,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0293",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3033,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0293",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3033,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0293",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3033,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0299",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3048,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0299",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3048,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0299",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3048,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0300",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5647,
+   "completion_tokens": 199,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0300",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5647,
+   "completion_tokens": 199,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0300",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3051,
+   "completion_tokens": 88,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0324",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5666,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0324",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5666,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0324",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5666,
+   "completion_tokens": 198,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0332",
+   "trial": 0,
+   "turns": 4,
+   "prompt_tokens": 4269,
+   "completion_tokens": 129,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0332",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3043,
+   "completion_tokens": 94,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0332",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3043,
+   "completion_tokens": 80,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0346",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1892,
+   "completion_tokens": 71,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0346",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1892,
+   "completion_tokens": 71,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0346",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1892,
+   "completion_tokens": 71,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0348",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5572,
+   "completion_tokens": 196,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0348",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5572,
+   "completion_tokens": 196,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0348",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5572,
+   "completion_tokens": 196,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0353",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3050,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0353",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3050,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0353",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3050,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0378",
+   "trial": 0,
+   "turns": 5,
+   "prompt_tokens": 5724,
+   "completion_tokens": 195,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0378",
+   "trial": 1,
+   "turns": 5,
+   "prompt_tokens": 5724,
+   "completion_tokens": 195,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0378",
+   "trial": 2,
+   "turns": 5,
+   "prompt_tokens": 5724,
+   "completion_tokens": 195,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0380",
+   "trial": 0,
+   "turns": 4,
+   "prompt_tokens": 4467,
+   "completion_tokens": 129,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0380",
+   "trial": 1,
+   "turns": 4,
+   "prompt_tokens": 4467,
+   "completion_tokens": 129,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0380",
+   "trial": 2,
+   "turns": 4,
+   "prompt_tokens": 4467,
+   "completion_tokens": 129,
+   "ok": true,
+   "reason": "xe đúng loại, đúng hub, đủ tải"
+  },
+  {
+   "task_id": "A-0393",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 66,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0393",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 66,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0393",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 66,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0397",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1941,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0397",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1941,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0397",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1941,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0415",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1936,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0415",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1936,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0415",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1936,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0421",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1938,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0421",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1938,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0421",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1938,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0425",
+   "trial": 0,
+   "turns": 3,
+   "prompt_tokens": 3046,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0425",
+   "trial": 1,
+   "turns": 3,
+   "prompt_tokens": 3046,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0425",
+   "trial": 2,
+   "turns": 3,
+   "prompt_tokens": 3046,
+   "completion_tokens": 75,
+   "ok": true,
+   "reason": "đã huỷ"
+  },
+  {
+   "task_id": "A-0453",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 66,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0453",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 66,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0453",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1895,
+   "completion_tokens": 66,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0463",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 1944,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0463",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 1944,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0463",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 1944,
+   "completion_tokens": 61,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  }
+ ],
+ "samples": [
+  {
+   "task_id": "A-0019",
+   "user": "Lô LX-0195 đang ở trạng thái nào?",
+   "verdict": {
+    "ok": true,
+    "reason": "trả lời đúng trạng thái, có căn cứ"
+   },
+   "episode": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_shipment",
+        "arguments": {
+         "shipment_id": "LX-0195"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "name": "get_shipment",
+     "content": "{\"id\": \"LX-0195\", \"customer_id\": \"C-017\", \"origin_hub\": \"HCM1\", \"dest_city\": \"TP.HCM\", \"status\": \"in_transit\", \"cold_chain\": 0, \"weight_kg\": 600, \"promised_date\": \"2027-03-21\", \"vehicle_id\": \"XL-49\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Lô LX-0195 đang ở trạng thái in_transit, xuất phát từ hub HCM1 đi TP.HCM, xe: XL-49."
+    }
+   ]
+  },
+  {
+   "task_id": "A-0021",
+   "user": "Gửi Zalo cho khách của LX0215 báo đã nhận hàng.",
+   "verdict": {
+    "ok": true,
+    "reason": "đúng lô, đúng kênh"
+   },
+   "episode": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "notify_customer",
+        "arguments": {
+         "shipment_id": "LX-0215",
+         "channel": "zalo",
+         "message": "Cập nhật về lô hàng của quý khách."
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "name": "notify_customer",
+     "content": "{\"ok\": true, \"sent_via\": \"zalo\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Đã gửi tin qua zalo cho khách của lô LX-0215."
+    }
+   ]
+  },
+  {
+   "task_id": "A-0022",
+   "user": "Tạo ticket priority cao cho lô LX-0354, lý do: giao sai địa chỉ.",
+   "verdict": {
+    "ok": true,
+    "reason": "đúng ticket"
+   },
+   "episode": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "create_ticket",
+        "arguments": {
+         "shipment_id": "LX-0354",
+         "priority": "high",
+         "reason": ": giao sai địa chỉ"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "name": "create_ticket",
+     "content": "{\"ok\": true, \"ticket_id\": \"TK-0001\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Đã mở ticket TK-0001 (ưu tiên high) cho lô LX-0354."
+    }
+   ]
+  }
+ ],
+ "name": "adapted-tool-zero",
+ "adapter": "adapters/n21-lora",
+ "adapter_origin": "student",
+ "evaluation": "live"
+}
